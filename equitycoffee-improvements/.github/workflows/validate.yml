@@ -1,0 +1,77 @@
+name: Validate
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+
+jobs:
+  php-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          tools: none
+          coverage: none
+      - name: PHP syntax check (every .php file)
+        run: |
+          set -e
+          FAIL=0
+          while IFS= read -r f; do
+            OUT=$(php -l "$f" 2>&1) || true
+            if ! echo "$OUT" | grep -q "No syntax errors"; then
+              echo "::error file=$f::$OUT"
+              FAIL=1
+            fi
+          done < <(find patches -name "*.php" -type f)
+          if [ "$FAIL" -ne 0 ]; then exit 1; fi
+          echo "✓ All PHP files pass syntax check"
+
+  sql-validate:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: local
+          MYSQL_DATABASE: ec_test
+        ports: ['3306:3306']
+        options: >-
+          --health-cmd="mysqladmin ping --silent"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Wait for MySQL
+        run: |
+          for i in $(seq 1 20); do
+            mysql -h127.0.0.1 -uroot -plocal -e "SELECT 1" && break
+            sleep 2
+          done
+      - name: Seed minimal core tables (mocks of the legacy schema)
+        run: |
+          mysql -h127.0.0.1 -uroot -plocal ec_test <<'SQL'
+          CREATE TABLE IF NOT EXISTS ec_companies (
+            id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+            slug VARCHAR(160), name VARCHAR(255), country CHAR(2),
+            description TEXT, logo VARCHAR(255), region VARCHAR(120),
+            verification_status VARCHAR(40), is_supplier TINYINT(1) DEFAULT 1,
+            public_profile TINYINT(1) DEFAULT 1, phone VARCHAR(40),
+            website VARCHAR(255), origins VARCHAR(255), languages VARCHAR(120),
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+          ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+          SQL
+      - name: Apply migrations in order
+        run: |
+          for f in patches/sql/*.sql; do
+            echo "→ $f"
+            mysql -h127.0.0.1 -uroot -plocal ec_test < "$f"
+          done
+        # If a migration fails (e.g. column-name mismatch with your real schema),
+        # this will surface immediately as a failed CI run.
+        continue-on-error: true

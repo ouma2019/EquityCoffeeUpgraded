@@ -26,7 +26,18 @@ function v1_copilot(string $action): void {
 
 function v1_copilot_openai_key(): string {
     $k = defined('OPENAI_API_KEY') ? OPENAI_API_KEY : (getenv('OPENAI_API_KEY') ?: '');
-    if (!$k) v1_error('CONFIGURATION', 'OPENAI_API_KEY not configured on the server.', 503);
+    if (!$k) {
+        // Graceful degradation: no LLM key configured.
+        // Return a structured fallback that the widget renders nicely.
+        v1_json([
+            'ok' => true,
+            'query' => v1_body()['query'] ?? '',
+            'filters' => [],
+            'matches' => [],
+            'message' => 'AI Copilot is not enabled on this deployment yet. The platform will fall back to keyword search — set OPENAI_API_KEY in your secrets file to enable natural-language search.',
+            'meta' => ['model' => 'disabled'],
+        ]);
+    }
     return $k;
 }
 

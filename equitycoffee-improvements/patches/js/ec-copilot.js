@@ -13,6 +13,7 @@
   const cfg = Object.assign({
     endpoint: '/api/v1/copilot/search',
     relay:    '/api/copilot_relay.php',
+    fallback: '/api/copilot_search.php',   // free, keyword-only, no LLM key needed
     placeholder: 'Find me an 84+ washed Ethiopian SHB at < $5 / lb available before March',
     apiKey: null,
   }, window.EC_COPILOT_CONFIG || {});
@@ -88,16 +89,42 @@
     try {
       const headers = { 'Content-Type': 'application/json' };
       if (cfg.apiKey) headers['Authorization'] = 'Bearer ' + cfg.apiKey;
-      const url = cfg.apiKey ? cfg.endpoint : cfg.relay;
-      const res = await fetch(url, {
-        method: 'POST',
-        credentials: 'include',
-        headers,
-        body: JSON.stringify({ query: q })
-      });
-      const data = await res.json();
-      if (!res.ok || !data.ok) throw new Error(data.error?.message || data.message || 'Request failed');
-      render(data);
+
+      // Need CSRF token for relay/fallback (not for direct API key auth)
+      let csrfToken = null;
+      if (!cfg.apiKey) {
+        try {
+          const t = await fetch('/api/_security.php?token=1', { credentials: 'include' }).then(r => r.json());
+          csrfToken = t.token;
+          if (csrfToken) headers['X-CSRF-Token'] = csrfToken;
+        } catch (e) {}
+      }
+
+      // Try AI-powered relay first, then transparent fallback to free keyword search
+      const tryUrl = async (url) => {
+        const res = await fetch(url, {
+          method: 'POST',
+          credentials: 'include',
+          headers,
+          body: JSON.stringify({ query: q })
+        });
+        return { res, json: await res.json().catch(() => ({})) };
+      };
+
+      let { res, json } = cfg.apiKey
+        ? await tryUrl(cfg.endpoint)
+        : await tryUrl(cfg.relay);
+
+      // If AI is disabled / quota / not configured, fall back to free keyword search
+      const meta = json.meta || {};
+      const needsFallback = !res.ok ||
+                            meta.model === 'disabled' ||
+                            (json.error && ['CONFIGURATION','QUOTA_EXCEEDED'].includes(json.error.code));
+      if (needsFallback && cfg.fallback) {
+        ({ res, json } = await tryUrl(cfg.fallback));
+      }
+      if (!res.ok || !json.ok) throw new Error(json.error?.message || json.message || 'Request failed');
+      render(json);
     } catch (err) {
       results.innerHTML = `<div class="ec-copilot__empty"><i class="fa-solid fa-circle-exclamation"></i> ${escapeHtml(err.message || 'Something went wrong.')}</div>`;
     } finally {

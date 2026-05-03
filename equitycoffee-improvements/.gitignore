@@ -1,0 +1,37 @@
+# OS junk
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# Local secrets — must NEVER be committed
+inc/config.local.php
+inc/db_config.php
+.env
+.env.*
+!.env.example
+
+# Backups & logs
+*.bak
+*.log
+storage/logs/*
+!storage/logs/.gitkeep
+storage/cache/*
+!storage/cache/.gitkeep
+
+# Rate-limit / idempotency local state (created at runtime, outside repo ideally)
+private/ratelimit/
+private/idempotency/
+
+# Build artifacts
+node_modules/
+vendor/
+dist/
+
+# IDE
+.idea/
+.vscode/
+
+# Composer / npm lock if you don't want them tracked
+# package-lock.json
+# composer.lock

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Financing leads — Admin · Equity Coffee</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="/favicon.ico">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="/css/ec-design-system.css">
+<link rel="stylesheet" href="/css/ec-improvements.css">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Manrope',system-ui,sans-serif;background:#F7F5F0;color:#1A1A1A;padding:20px}
+  h1{font-family:'Outfit',sans-serif;font-size:1.8rem;color:#3E2723;margin-bottom:6px}
+  .filters{margin:14px 0;display:flex;gap:8px;flex-wrap:wrap}
+  .chip{padding:8px 14px;border:1px solid #E5E5E0;background:#fff;border-radius:999px;cursor:pointer;font-weight:600;font-size:.85rem;color:#5C5C5C}
+  .chip.active{background:#3E2723;color:#fff;border-color:#3E2723}
+  table{width:100%;background:#fff;border-collapse:collapse;border-radius:14px;overflow:hidden;box-shadow:0 12px 30px -16px rgba(62,39,35,.10)}
+  th,td{padding:12px 14px;text-align:left;border-bottom:1px solid #F4F1EA;font-size:.92rem;vertical-align:top}
+  th{background:#F7F5F0;color:#3E2723;font-weight:700}
+  tr:hover{background:#FAFAF8}
+  .pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:.75rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:rgba(75,83,32,.10);color:#4B5320;border:1px solid rgba(75,83,32,.18)}
+  .pill[data-st="new"]{background:rgba(185,119,50,.10);color:#B97732;border-color:rgba(185,119,50,.20)}
+  .pill[data-st="rejected"]{background:rgba(180,69,22,.10);color:#B64516;border-color:rgba(180,69,22,.20)}
+  .actions{display:flex;gap:6px;flex-wrap:wrap}
+  .actions select,.actions button{font-family:inherit;font-size:.82rem;padding:6px 10px;border-radius:8px;border:1px solid #E5E5E0;background:#fff;cursor:pointer}
+  .actions button.primary{background:#4B5320;color:#fff;border-color:#4B5320}
+  .meta{font-size:.78rem;color:#8A8A8A;margin-top:4px}
+  .empty{padding:40px;text-align:center;color:#8A8A8A;background:#fff;border-radius:14px}
+</style>
+</head>
+<body>
+<h1><i class="fa-solid fa-hand-holding-dollar"></i> Financing leads</h1>
+<div style="color:#5C5C5C;font-size:.92rem">Producer finance referrals captured through <code>/financing.html</code></div>
+
+<div class="filters" id="filters">
+  <span class="chip active" data-status="new">New</span>
+  <span class="chip" data-status="reviewing">Reviewing</span>
+  <span class="chip" data-status="partner_intro">Partner intro</span>
+  <span class="chip" data-status="partner_engaged">Partner engaged</span>
+  <span class="chip" data-status="funded">Funded</span>
+  <span class="chip" data-status="rejected">Rejected</span>
+  <span class="chip" data-status="withdrawn">Withdrawn</span>
+</div>
+
+<div id="container"></div>
+
+<script>
+let csrf = '';
+async function init(){
+  const t = await fetch('/api/_security.php?token=1', {credentials:'include'}).then(r=>r.json());
+  csrf = t.token;
+  document.getElementById('filters').addEventListener('click', e => {
+    const c = e.target.closest('.chip'); if (!c) return;
+    document.querySelectorAll('.chip').forEach(x => x.classList.remove('active'));
+    c.classList.add('active');
+    load(c.dataset.status);
+  });
+  load('new');
+}
+async function load(status){
+  const r = await fetch('/api/admin/financing_leads.php?status=' + encodeURIComponent(status), {credentials:'include'});
+  const j = await r.json();
+  const c = document.getElementById('container');
+  if (!j.ok || !j.data?.length){ c.innerHTML = '<div class="empty">No leads in this state.</div>'; return; }
+  c.innerHTML = `<table>
+    <thead><tr><th>Ref</th><th>Applicant</th><th>Country</th><th>Type</th><th>Amount</th><th>Partner</th><th>Status</th><th>Actions</th></tr></thead>
+    <tbody>${j.data.map(row).join('')}</tbody>
+  </table>`;
+  document.querySelectorAll('[data-act]').forEach(b => b.addEventListener('click', act));
+}
+function row(l){
+  return `<tr id="lead-${l.id}">
+    <td><b>EC-FIN-${l.id}</b><div class="meta">${new Date(l.created_at).toLocaleString()}</div></td>
+    <td>${esc(l.contact_name)}<div class="meta">${esc(l.contact_email)}</div></td>
+    <td>${esc(l.country)}</td>
+    <td>${esc(l.request_type)}</td>
+    <td>$${Number(l.amount_usd).toLocaleString()}</td>
+    <td>${esc(l.referral_partner || '—')}</td>
+    <td><span class="pill" data-st="${l.status}">${l.status}</span></td>
+    <td><div class="actions">
+      <select data-id="${l.id}" data-act="status">
+        ${['new','reviewing','partner_intro','partner_engaged','funded','rejected','withdrawn']
+          .map(s => `<option value="${s}" ${s===l.status?'selected':''}>${s}</option>`).join('')}
+      </select>
+      <button class="primary" data-id="${l.id}" data-act="intro">Send intro</button>
+    </div></td>
+  </tr>`;
+}
+async function act(e){
+  const t = e.target;
+  const id = t.dataset.id;
+  if (t.dataset.act === 'intro'){
+    if (!confirm('Send introduction to suggested partner?')) return;
+    await post({lead_id:+id, action:'send_intro'});
+  }
+}
+document.addEventListener('change', async e => {
+  if (e.target.dataset?.act === 'status') {
+    await post({lead_id:+e.target.dataset.id, action:'set_status', value: e.target.value});
+  }
+});
+async function post(body){
+  const r = await fetch('/api/admin/financing_leads.php', {
+    method:'POST', credentials:'include',
+    headers:{'Content-Type':'application/json','X-CSRF-Token':csrf},
+    body: JSON.stringify(body),
+  });
+  const j = await r.json();
+  if (!j.ok) alert(j.message || 'Error');
+  load(document.querySelector('.chip.active').dataset.status);
+}
+function esc(s){return String(s||'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+init();
+</script>
+</body>
+</html>

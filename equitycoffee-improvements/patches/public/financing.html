@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Producer Financing — Working capital backed by your verified contracts | Equity Coffee</title>
+<meta name="description" content="Producer financing for coffee cooperatives and exporters: working capital, pre-harvest, post-harvest, and equipment loans backed by your verified Equity Coffee contracts.">
+<link rel="canonical" href="https://equitycoffee.coffee/financing.html">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#3E2723">
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="/css/ec-design-system.css">
+<link rel="stylesheet" href="/css/ec-improvements.css">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{--espresso:#3E2723;--cream:#FCFCFA;--accent:#B97732;--cherry:#B64516;--sage:#4B5320;--gold:#E2C792;--text:#1A1A1A;--muted:#5C5C5C;--border:#E5E5E0;--parchment:#F7F5F0}
+  body{font-family:'Manrope',system-ui,sans-serif;background:var(--cream);color:var(--text);line-height:1.55}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+  header.site{padding:22px 0;border-bottom:1px solid var(--border);background:#fff}
+  .nav{display:flex;align-items:center;justify-content:space-between}
+  .logo{font-family:'Outfit',sans-serif;font-weight:800;font-size:1.25rem;color:var(--espresso);text-decoration:none}
+  .logo span{color:var(--accent)}
+  .nav nav a{color:var(--muted);text-decoration:none;font-weight:500;margin-left:18px}
+  .hero{padding:80px 0 50px;background:linear-gradient(180deg,#fff,var(--cream));position:relative;overflow:hidden}
+  .hero::before{content:'';position:absolute;inset:0;background:radial-gradient(720px 380px at 80% 0%, rgba(75,83,32,.08), transparent 60%);pointer-events:none}
+  .hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+  @media (max-width:980px){.hero-grid{grid-template-columns:1fr}}
+  .eyebrow{display:inline-block;padding:6px 14px;border-radius:999px;background:rgba(75,83,32,.10);color:var(--sage);font-weight:700;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;margin-bottom:14px}
+  h1{font-family:'Outfit',sans-serif;font-weight:800;font-size:clamp(2.2rem,4.5vw,3.4rem);letter-spacing:-.04em;line-height:1.04;color:var(--espresso)}
+  h1 em{font-style:normal;color:var(--sage)}
+  .lede{margin-top:14px;color:var(--muted);max-width:560px;font-size:1.06rem}
+  .stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}
+  .stat{background:#fff;border:1px solid var(--border);border-radius:14px;padding:14px}
+  .stat .v{font-family:'Outfit',sans-serif;font-weight:800;font-size:1.4rem;color:var(--espresso)}
+  .stat .l{font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:4px}
+  /* form */
+  .form-card{background:#fff;border:1px solid var(--border);border-radius:24px;padding:30px;box-shadow:0 24px 50px -20px rgba(62,39,35,.12)}
+  .form-card h2{font-family:'Outfit',sans-serif;color:var(--espresso);font-size:1.4rem;font-weight:700;margin-bottom:6px}
+  .form-card p{color:var(--muted);margin-bottom:16px;font-size:.94rem}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+  .row.single{grid-template-columns:1fr}
+  label{display:block;font-size:.82rem;font-weight:600;color:var(--espresso);margin-bottom:5px;text-transform:uppercase;letter-spacing:.04em}
+  input,select,textarea{width:100%;padding:11px 12px;border:1px solid var(--border);border-radius:10px;background:#FAFAF8;font-family:inherit;font-size:.95rem;color:var(--text);transition:border-color .15s}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);background:#fff}
+  textarea{resize:vertical;min-height:88px}
+  .checkbox{display:flex;gap:10px;align-items:flex-start;margin:10px 0;font-size:.88rem;color:var(--muted)}
+  .checkbox input{width:auto;margin-top:3px}
+  .submit{margin-top:14px;background:var(--sage);color:#fff;border:none;padding:.85rem 1.6rem;border-radius:999px;font-weight:600;cursor:pointer;font-family:inherit;font-size:1rem;display:inline-flex;align-items:center;gap:8px;transition:transform .15s, box-shadow .15s}
+  .submit:hover{transform:translateY(-1px);box-shadow:0 8px 18px rgba(75,83,32,.22)}
+  .submit[disabled]{opacity:.6;cursor:wait}
+  /* feature blocks */
+  section.body{padding:60px 0}
+  h2.sec{font-family:'Outfit',sans-serif;color:var(--espresso);font-size:2.1rem;letter-spacing:-.025em;margin-bottom:14px;font-weight:700}
+  h2.sec + p{color:var(--muted);max-width:680px;margin-bottom:30px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media (max-width:880px){.grid3{grid-template-columns:1fr}}
+  .card{background:#fff;border:1px solid var(--border);border-radius:18px;padding:24px;transition:border-color .2s, transform .2s}
+  .card:hover{border-color:var(--sage);transform:translateY(-2px)}
+  .card i{font-size:1.4rem;color:var(--sage);margin-bottom:10px}
+  .card h3{font-family:'Outfit',sans-serif;font-size:1.1rem;color:var(--espresso);margin-bottom:6px}
+  .card p{color:var(--muted);font-size:.92rem}
+  .partners{padding:60px 0;background:var(--parchment)}
+  .partner-strip{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:center;opacity:.85}
+  .partner{padding:14px 22px;background:#fff;border:1px solid var(--border);border-radius:12px;font-family:'Outfit',sans-serif;font-weight:700;color:var(--muted);font-size:.92rem}
+  .ok-msg{background:rgba(75,83,32,.10);border:1px solid rgba(75,83,32,.30);color:var(--sage);padding:14px 16px;border-radius:14px;margin-bottom:14px;display:none}
+  .ok-msg.show{display:block}
+  .err-msg{background:rgba(180,69,22,.10);border:1px solid rgba(180,69,22,.35);color:var(--cherry);padding:12px 16px;border-radius:14px;margin-bottom:14px;display:none}
+  .err-msg.show{display:block}
+  footer{padding:40px 0;text-align:center;color:var(--muted);font-size:.9rem;border-top:1px solid var(--border)}
+</style>
+</head>
+<body>
+
+<header class="site"><div class="wrap nav">
+  <a href="/" class="logo">Equity Coffee<span>.</span></a>
+  <nav><a href="/marketplace.html">Marketplace</a><a href="/coffee-pulse.html">Pulse</a><a href="/eudr-service.html">EUDR</a><a href="/pricing.html">Pricing</a><a href="/login.html">Sign in</a></nav>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap"><div class="hero-grid">
+  <div>
+    <span class="eyebrow"><i class="fa-solid fa-hand-holding-dollar"></i> Producer Financing</span>
+    <h1>Working capital, <em>backed</em> by your verified coffee contracts.</h1>
+    <p class="lede">We connect coffee cooperatives, washing stations, and exporters with vetted financing partners — Development Finance Institutions, impact-focused fintechs, and trade-finance specialists — using your Equity Coffee contracts as the underwriting signal. We don't lend ourselves; we make the introduction.</p>
+    <div class="stat-row">
+      <div class="stat"><div class="v">2 days</div><div class="l">Avg time to partner intro</div></div>
+      <div class="stat"><div class="v">$1k–$5M</div><div class="l">Range</div></div>
+      <div class="stat"><div class="v">No-cost</div><div class="l">To apply</div></div>
+    </div>
+  </div>
+  <div>
+    <div class="form-card">
+      <h2>Apply for an introduction</h2>
+      <p>5 minutes. We'll match you with the closest-fit partner in our network within 2 business days.</p>
+
+      <div class="ok-msg" id="okMsg" data-testid="financing-success"></div>
+      <div class="err-msg" id="errMsg"></div>
+
+      <form id="finForm" autocomplete="on" data-testid="financing-form">
+        <div class="row">
+          <div><label>Your name</label><input name="contact_name" required minlength="2" maxlength="160" data-testid="fin-name"></div>
+          <div><label>Email</label><input name="contact_email" type="email" required maxlength="255" data-testid="fin-email"></div>
+        </div>
+        <div class="row">
+          <div><label>Phone (optional)</label><input name="contact_phone" type="tel" maxlength="40" placeholder="+251…" data-testid="fin-phone"></div>
+          <div><label>Country (ISO-2)</label><input name="country" required maxlength="2" pattern="[A-Za-z]{2}" placeholder="ET, KE, CO…" data-testid="fin-country"></div>
+        </div>
+        <div class="row">
+          <div><label>Cooperative / Company</label><input name="cooperative" maxlength="255" data-testid="fin-coop"></div>
+          <div><label>Members / employees</label><input name="members_count" type="number" min="1" max="100000" data-testid="fin-members"></div>
+        </div>
+        <div class="row">
+          <div>
+            <label>Type</label>
+            <select name="request_type" required data-testid="fin-type">
+              <option value="working_capital">Working capital</option>
+              <option value="pre_harvest">Pre-harvest finance</option>
+              <option value="post_harvest">Post-harvest finance</option>
+              <option value="equipment">Equipment loan</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div><label>Amount (USD)</label><input name="amount_usd" type="number" min="1000" max="5000000" step="100" required data-testid="fin-amount"></div>
+        </div>
+        <div class="row single">
+          <div><label>What is the financing for?</label>
+            <textarea name="purpose" maxlength="2000" required data-testid="fin-purpose" placeholder="e.g. Pre-harvest payments to 240 cooperative members covering 18,000 kg of cherry…"></textarea>
+          </div>
+        </div>
+
+        <label class="checkbox">
+          <input type="checkbox" name="consent_share" required data-testid="fin-consent">
+          <span>I consent to Equity Coffee sharing this application with vetted financing partners. No funds move without my explicit approval.</span>
+        </label>
+
+        <button type="submit" class="submit" data-testid="fin-submit">
+          <i class="fa-solid fa-paper-plane"></i> Submit application
+        </button>
+      </form>
+    </div>
+  </div>
+</div></div></section>
+
+<section class="body"><div class="wrap">
+  <h2 class="sec">Why this works</h2>
+  <p>Coffee financing has historically been hard because lenders can't verify the underlying contracts. Equity Coffee fixes that.</p>
+  <div class="grid3">
+    <div class="card"><i class="fa-solid fa-file-signature"></i><h3>Verified contracts</h3><p>Your active Equity Coffee contracts (with milestones, signatures, and counterparty trust scores) become underwriting evidence.</p></div>
+    <div class="card"><i class="fa-solid fa-shield-halved"></i><h3>Trust score signal</h3><p>Partners see your <a href="/coffee-pulse.html#trust">Open Trust Score</a> — on-time shipments, dispute history, response time. Not just a credit pull.</p></div>
+    <div class="card"><i class="fa-solid fa-network-wired"></i><h3>Curated partner network</h3><p>DFIs, impact funds, and trade-finance specialists pre-onboarded. We match you to the best-fit one for your country and amount.</p></div>
+    <div class="card"><i class="fa-solid fa-eye-slash"></i><h3>Privacy-first</h3><p>Nothing is shared with a partner without your explicit consent. We never sell or list applications.</p></div>
+    <div class="card"><i class="fa-solid fa-percent"></i><h3>No platform fee for producers</h3><p>Application is free. We earn only when a partner originates a loan, paid by the partner — never deducted from your funds.</p></div>
+    <div class="card"><i class="fa-solid fa-rotate"></i><h3>Repeat finance gets faster</h3><p>Once a partner has lent to you, follow-on rounds use the same dossier. From application to drawdown faster every cycle.</p></div>
+  </div>
+</div></section>
+
+<section class="partners"><div class="wrap">
+  <h2 class="sec" style="text-align:center">Our partner network</h2>
+  <p style="text-align:center;color:var(--muted)">A curated set of DFIs and impact-focused funders. Specific partners shown to applicants on a per-country basis.</p>
+  <div class="partner-strip">
+    <div class="partner">DFI partner #1</div>
+    <div class="partner">Impact Fund #2</div>
+    <div class="partner">Trade Finance #3</div>
+    <div class="partner">Cooperative Bank #4</div>
+    <div class="partner">Climate Loan #5</div>
+  </div>
+  <p style="text-align:center;color:var(--muted);margin-top:22px;font-size:.86rem">Are you a DFI, impact fund, or specialty trade financier? <a href="/contact.html?topic=financing-partner" style="color:var(--sage)">Become an Equity Coffee finance partner</a>.</p>
+</div></section>
+</main>
+
+<footer><div class="wrap">© Equity Coffee · Equity Coffee is not a lender; we make introductions to vetted financing partners. <a href="/terms.html#financing" style="color:inherit">Terms</a> · <a href="/privacy.html" style="color:inherit">Privacy</a></div></footer>
+
+<script src="/js/ec-pwa.js" defer></script>
+<script src="/js/ec-analytics.js" defer></script>
+<script>
+(async function () {
+  // Fetch CSRF token
+  const tokRes = await fetch('/api/_security.php?token=1', { credentials: 'include' });
+  const { token } = await tokRes.json();
+
+  const form = document.getElementById('finForm');
+  const ok = document.getElementById('okMsg');
+  const err = document.getElementById('errMsg');
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    ok.classList.remove('show'); err.classList.remove('show');
+    const btn = form.querySelector('.submit');
+    btn.disabled = true;
+
+    const data = Object.fromEntries(new FormData(form).entries());
+    data.consent_share = !!data.consent_share;
+
+    try {
+      const r = await fetch('/api/financing_lead.php', {
+        method: 'POST', credentials: 'include',
+        headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': token },
+        body: JSON.stringify(data),
+      });
+      const j = await r.json();
+      if (!r.ok || !j.ok) {
+        err.textContent = (j.errors || [j.message || 'Could not submit']).join(' · ');
+        err.classList.add('show');
+      } else {
+        ok.innerHTML = '<b>Submitted.</b> Reference <code>' + j.reference + '</code>. ' + (j.next_step || '');
+        ok.classList.add('show');
+        form.reset();
+        if (window.ec) window.ec.track('financing.lead.submitted', { country: data.country, amount: data.amount_usd, type: data.request_type });
+      }
+    } catch (x) {
+      err.textContent = 'Network error. Please try again.';
+      err.classList.add('show');
+    } finally {
+      btn.disabled = false;
+    }
+  });
+})();
+</script>
+</body>
+</html>

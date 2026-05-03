@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Offline — Equity Coffee</title>
+<meta name="robots" content="noindex">
+<style>
+  :root{--espresso:#3E2723;--cream:#FCFCFA;--accent:#B97732;--muted:#5C5C5C}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Manrope',system-ui,sans-serif;background:var(--cream);color:var(--espresso);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:2rem}
+  .card{max-width:520px;text-align:center;background:#fff;border:1px solid #E5E5E0;border-radius:24px;padding:48px 32px;box-shadow:0 30px 60px rgba(62,39,35,.08)}
+  .icon{font-size:3rem;margin-bottom:1rem;display:inline-block;width:80px;height:80px;line-height:80px;border-radius:50%;background:linear-gradient(135deg,#F5EAD6,#E2C792)}
+  h1{font-family:'Outfit',system-ui,sans-serif;font-size:1.8rem;letter-spacing:-.02em;margin-bottom:.75rem}
+  p{color:var(--muted);line-height:1.5;margin-bottom:1.5rem}
+  .btn{display:inline-block;background:var(--accent);color:#fff;padding:.85rem 1.6rem;border-radius:999px;text-decoration:none;font-weight:600;border:none;cursor:pointer}
+  .btn:hover{filter:brightness(1.05)}
+  .small{margin-top:1rem;font-size:.85rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="icon">☕</div>
+  <h1>You're offline</h1>
+  <p>We can't reach Equity Coffee right now. Check your connection — your saved lots and offers will sync as soon as you're back.</p>
+  <button class="btn" onclick="location.reload()">Try again</button>
+  <p class="small">Tip: install Equity Coffee to your home screen to use it offline.</p>
+</div>
+</body>
+</html>

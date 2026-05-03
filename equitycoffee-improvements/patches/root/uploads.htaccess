@@ -1,0 +1,21 @@
+# /public_html/uploads/.htaccess  — disable PHP execution in user uploads
+<IfModule mod_php.c>php_flag engine off</IfModule>
+<IfModule mod_php7.c>php_flag engine off</IfModule>
+<IfModule mod_php8.c>php_flag engine off</IfModule>
+
+RemoveHandler .php .phtml .phar .php3 .php4 .php5 .php7 .php8
+AddType text/plain .php .phtml .phar .php3 .php4 .php5 .php7 .php8
+
+Options -Indexes -ExecCGI
+
+<FilesMatch "\.(jpg|jpeg|png|webp|avif|gif|pdf|svg|csv|xlsx|xls|docx|doc|heic|mp4|webm)$">
+    Require all granted
+</FilesMatch>
+<FilesMatch "\.(php|phtml|phar|cgi|pl|py|sh|exe|js|html|htm|asp|aspx|jsp)$">
+    Require all denied
+</FilesMatch>
+
+# Block dotfiles
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>

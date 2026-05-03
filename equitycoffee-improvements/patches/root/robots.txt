@@ -1,0 +1,46 @@
+# Equity Coffee — robots.txt
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+Disallow: /cron/
+Disallow: /uploads/private/
+Disallow: /billing/
+Disallow: /invoices/
+Disallow: /messages/
+Disallow: /notifications/
+Disallow: /partials/
+Disallow: /inc/
+Disallow: /config/
+Disallow: /db/
+Disallow: /sql/
+Disallow: /storage/
+Disallow: /*.bak$
+Disallow: /*.sql$
+Disallow: /*?*sessid=
+Disallow: /*?*token=
+
+# AI training crawlers — opt out by default; remove if you want indexing
+User-agent: GPTBot
+Disallow: /
+User-agent: Google-Extended
+Disallow: /
+User-agent: ClaudeBot
+Disallow: /
+User-agent: anthropic-ai
+Disallow: /
+User-agent: CCBot
+Disallow: /
+
+# Be friendly to genuine search engines
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+Sitemap: https://equitycoffee.coffee/sitemap.xml
+Sitemap: https://equitycoffee.coffee/api/sitemap.php

@@ -1,0 +1,108 @@
+/* ec-improvements.css — visual polish + a11y + dark-mode patch.
+ * Append after ec-design-system.css.
+ */
+
+/* ---------- 1. Brand selection + cursor ---------- */
+::selection { background: var(--ec-crema, #E2C792); color: var(--ec-espresso, #3E2723); }
+
+/* ---------- 2. Focus-visible (a11y, keyboard navigation) ---------- */
+:where(a, button, input, textarea, select, [tabindex]):focus-visible {
+  outline: 3px solid var(--ec-sage, #4B5320);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* ---------- 3. Skip-to-content link ---------- */
+.ec-skip-link {
+  position: absolute; left: -10000px; top: 0;
+  background: var(--ec-espresso, #3E2723); color: #fff;
+  padding: .75rem 1rem; border-radius: 0 0 12px 0;
+  z-index: 99999; text-decoration: none; font-weight: 600;
+}
+.ec-skip-link:focus { left: 0; }
+
+/* ---------- 4. Smaller button hover (less "AI-slop" jiggle) ---------- */
+.btn:hover { transform: translateY(-1px); }
+.btn:active { transform: translateY(0); }
+
+/* ---------- 5. Trust score badge ---------- */
+.ec-trust {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 10px; border-radius: 999px;
+  font-weight: 700; font-size: .82rem; letter-spacing: .02em;
+  border: 1px solid currentColor;
+}
+.ec-trust[data-tier="A"] { color: #1F6B41; background: rgba(31,107,65,.08); }
+.ec-trust[data-tier="B"] { color: #6B7B3A; background: rgba(107,123,58,.08); }
+.ec-trust[data-tier="C"] { color: #B97732; background: rgba(185,119,50,.10); }
+.ec-trust[data-tier="D"] { color: #9A3412; background: rgba(154,52,18,.08); }
+.ec-trust .ec-trust__num { font-feature-settings: 'tnum'; }
+
+/* ---------- 6. Sticky CTA on lot pages ---------- */
+.ec-sticky-cta {
+  position: sticky; bottom: 0; left: 0; right: 0; z-index: 50;
+  background: linear-gradient(180deg, transparent, rgba(255,255,255,.95) 28%);
+  padding: 14px 16px 18px;
+  display: flex; gap: 10px; justify-content: flex-end;
+  pointer-events: none;
+}
+.ec-sticky-cta > * { pointer-events: auto; }
+@media (max-width: 720px) {
+  .ec-sticky-cta { justify-content: stretch; }
+  .ec-sticky-cta > * { flex: 1; text-align: center; justify-content: center; }
+}
+
+/* ---------- 7. Dark-mode polish (override AI-slop fallback) ---------- */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ec-bg: #1A1410;
+    --ec-bg-alt: #221A14;
+    --ec-surface: #2A1F18;
+    --ec-text: #F5EAD6;
+    --ec-text-secondary: #C8B79B;
+    --ec-text-muted: #9C8B73;
+    --ec-border: rgba(245,234,214,.10);
+    --ec-border-strong: rgba(245,234,214,.18);
+  }
+  body { background: var(--ec-bg); color: var(--ec-text); }
+  .card, .role-card, .trust-feature, .support-item, .hero-card {
+    background: var(--ec-surface);
+    border-color: var(--ec-border);
+    color: var(--ec-text);
+  }
+  .nav, header.nav, .ec-nav, .footer { background: var(--ec-bg-alt) !important; }
+}
+
+/* ---------- 8. Print-friendly invoices / contracts ---------- */
+@media print {
+  body { background: #fff !important; color: #000 !important; }
+  .nav, .footer, .btn, .hero-actions, [data-no-print] { display: none !important; }
+  .card, .invoice, .contract { box-shadow: none !important; border: 1px solid #ccc !important; }
+  a[href]::after { content: " (" attr(href) ")"; font-size: 90%; }
+}
+
+/* ---------- 9. Reduce motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* ---------- 10. Lot-card hover lift (small, premium feel) ---------- */
+.lot-card, .offer-card, .supplier-card {
+  transition: box-shadow .25s ease, transform .25s ease, border-color .25s ease;
+}
+.lot-card:hover, .offer-card:hover, .supplier-card:hover {
+  box-shadow: 0 24px 48px -16px rgba(62,39,35,.18);
+  transform: translateY(-2px);
+  border-color: var(--ec-crema, #E2C792);
+}
+
+/* ---------- 11. Verified pill ---------- */
+.ec-verified {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 3px 9px; border-radius: 999px;
+  font-size: .78rem; font-weight: 700;
+  background: linear-gradient(135deg, rgba(31,107,65,.12), rgba(107,123,58,.12));
+  color: #1F6B41;
+  border: 1px solid rgba(31,107,65,.22);
+}
+.ec-verified::before { content: "\f058"; font-family: "Font Awesome 6 Free"; font-weight: 900; }

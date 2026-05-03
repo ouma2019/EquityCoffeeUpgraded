@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Equity Coffee API — Build on the trade layer of coffee</title>
+<meta name="description" content="The Equity Coffee Public API: lots, offers, suppliers, trust scores, market intelligence, AI deal copilot, EUDR dossiers, and webhooks. OpenAPI 3.1.">
+<link rel="canonical" href="https://equitycoffee.coffee/api-developers.html">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#3E2723">
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="/css/ec-design-system.css">
+<link rel="stylesheet" href="/css/ec-improvements.css">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{--espresso:#3E2723;--cream:#FCFCFA;--accent:#B97732;--sage:#4B5320;--gold:#E2C792;--text:#1A1A1A;--muted:#5C5C5C;--border:#E5E5E0;--ink:#1A1410}
+  body{font-family:'Manrope',system-ui,sans-serif;background:var(--ink);color:#F5EAD6;line-height:1.55;min-height:100vh}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+  header.site{padding:22px 0;border-bottom:1px solid rgba(245,234,214,.10)}
+  .nav{display:flex;align-items:center;justify-content:space-between}
+  .logo{font-family:'Outfit',sans-serif;font-weight:800;font-size:1.25rem;color:#fff;text-decoration:none;letter-spacing:-.02em}
+  .logo span{color:var(--gold)}
+  .nav nav a{color:#C8B79B;text-decoration:none;font-weight:500;margin-left:18px}
+  .nav nav a:hover{color:#fff}
+  .hero{padding:90px 0 60px;background:radial-gradient(1000px 500px at 80% -10%, rgba(226,199,146,.10), transparent 60%)}
+  .eyebrow{display:inline-block;padding:6px 14px;border-radius:999px;background:rgba(226,199,146,.15);color:var(--gold);font-weight:700;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;margin-bottom:18px}
+  .hero h1{font-family:'Outfit',sans-serif;font-weight:800;font-size:clamp(2.4rem,5vw,4rem);letter-spacing:-.04em;line-height:1.02;max-width:920px}
+  .hero h1 em{font-style:normal;color:var(--gold)}
+  .hero p{margin-top:18px;color:#C8B79B;max-width:680px;font-size:1.1rem}
+  .cta-row{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:.75rem 1.4rem;border-radius:999px;font-weight:600;text-decoration:none;border:1px solid transparent;transition:transform .15s ease}
+  .btn-primary{background:var(--gold);color:var(--ink)}
+  .btn-outline{border-color:rgba(245,234,214,.25);color:#fff}
+  .btn:hover{transform:translateY(-1px)}
+  .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding:48px 0}
+  @media (max-width:980px){.grid{grid-template-columns:1fr}}
+  .card{background:rgba(245,234,214,.04);border:1px solid rgba(245,234,214,.10);border-radius:18px;padding:24px;transition:border-color .2s}
+  .card:hover{border-color:var(--gold)}
+  .card h3{font-family:'Outfit',sans-serif;color:#fff;font-size:1.15rem;font-weight:700;margin-bottom:8px}
+  .card p{color:#C8B79B;font-size:.92rem}
+  .codeblock{background:#0E0B08;border:1px solid rgba(245,234,214,.10);border-radius:14px;padding:18px;overflow-x:auto;font-family:'JetBrains Mono',monospace;font-size:.85rem;color:#F5EAD6;line-height:1.6;margin:14px 0}
+  .codeblock .k{color:#E2C792}.codeblock .s{color:#7AC07A}.codeblock .c{color:#888}
+  section.body{padding:60px 0}
+  h2{font-family:'Outfit',sans-serif;font-size:2rem;color:#fff;letter-spacing:-.025em;margin-bottom:14px}
+  h2 + p{color:#C8B79B;max-width:760px;margin-bottom:28px}
+  .endpoints{background:rgba(245,234,214,.04);border:1px solid rgba(245,234,214,.10);border-radius:18px;padding:0;overflow:hidden}
+  .ep{display:grid;grid-template-columns:80px 1fr 1fr;gap:14px;padding:14px 22px;border-top:1px solid rgba(245,234,214,.08);align-items:center;font-family:'JetBrains Mono',monospace;font-size:.88rem}
+  .ep:first-child{border-top:none}
+  .ep .m{font-weight:700;color:var(--gold)}
+  .ep .m.post{color:#7AC07A}.ep .m.del{color:#E27272}
+  .ep .p{color:#fff}
+  .ep .d{color:#C8B79B;font-family:inherit}
+  footer{padding:40px 0;text-align:center;color:#8A8A8A;font-size:.88rem;border-top:1px solid rgba(245,234,214,.08)}
+  footer a{color:var(--gold)}
+  .key-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .key-input{flex:1;background:#0E0B08;color:#F5EAD6;padding:12px 14px;border-radius:10px;border:1px solid rgba(245,234,214,.15);font-family:'JetBrains Mono',monospace;font-size:.9rem}
+</style>
+</head>
+<body>
+<a class="ec-skip-link" href="#main">Skip to content</a>
+
+<header class="site">
+  <div class="wrap nav">
+    <a href="/" class="logo">Equity Coffee<span>.</span></a>
+    <nav><a href="/marketplace.html">Marketplace</a><a href="/pricing.html">Pricing</a><a href="/coffee-pulse.html">Pulse</a><a href="/login.html">Sign in</a></nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow"><i class="fa-solid fa-code"></i> Public API · v1</span>
+    <h1>Build the next generation of <em>coffee tools</em> on the Equity Coffee trade layer.</h1>
+    <p>Lots, offers, verified suppliers, the Open Trust Score, weekly market intelligence, EUDR dossiers, an AI deal copilot, and signed webhooks. One API. Every request authenticated, rate-limited, and instrumented.</p>
+    <div class="cta-row">
+      <a href="/get-started.html?role=developer" class="btn btn-primary"><i class="fa-solid fa-key"></i> Get API key</a>
+      <a href="/api/v1/openapi.json" class="btn btn-outline"><i class="fa-solid fa-file-code"></i> OpenAPI 3.1</a>
+      <a href="https://github.com/equitycoffee/api-examples" class="btn btn-outline" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Examples</a>
+    </div>
+  </div>
+</section>
+
+<section class="body">
+  <div class="wrap">
+    <h2>Quick start (5 lines)</h2>
+    <p>cURL, Node, Python — same shape. Send the key as <code>Authorization: Bearer ec_live_…</code>.</p>
+    <div class="codeblock">
+<span class="c"># Find verified Ethiopian washed lots, score 84+</span>
+curl <span class="s">"https://equitycoffee.coffee/api/v1/lots?origin=Ethiopia&process=washed&min_score=84"</span> \
+  -H <span class="s">"Authorization: Bearer ec_live_<span class="k">YOUR_KEY</span>"</span>
+    </div>
+    <div class="codeblock">
+<span class="c"># Natural-language search — AI Deal Copilot</span>
+curl -X POST <span class="s">"https://equitycoffee.coffee/api/v1/copilot/search"</span> \
+  -H <span class="s">"Authorization: Bearer ec_live_<span class="k">YOUR_KEY</span>"</span> \
+  -H <span class="s">"Content-Type: application/json"</span> \
+  -d <span class="s">'{"query":"84+ washed Ethiopian SHB under $5/lb available before March"}'</span>
+    </div>
+  </div>
+</section>
+
+<section class="body">
+  <div class="wrap">
+    <h2>Endpoints</h2>
+    <div class="endpoints">
+      <div class="ep"><span class="m">GET</span><span class="p">/api/v1/lots</span><span class="d">List & filter verified lots</span></div>
+      <div class="ep"><span class="m">GET</span><span class="p">/api/v1/lots/{id}</span><span class="d">Get a single lot with full detail</span></div>
+      <div class="ep"><span class="m">GET</span><span class="p">/api/v1/offers</span><span class="d">List active offers</span></div>
+      <div class="ep"><span class="m">GET</span><span class="p">/api/v1/suppliers</span><span class="d">Discover verified suppliers</span></div>
+      <div class="ep"><span class="m">GET</span><span class="p">/api/v1/suppliers/{slug}/trust-score</span><span class="d">Full trust score breakdown</span></div>
+      <div class="ep"><span class="m">GET</span><span class="p">/api/v1/trust-score</span><span class="d">Open Trust Standard methodology (CC BY 4.0)</span></div>
+      <div class="ep"><span class="m">GET</span><span class="p">/api/v1/intelligence/index</span><span class="d">30-day origin price index</span></div>
+      <div class="ep"><span class="m post">POST</span><span class="p">/api/v1/copilot/search</span><span class="d">AI deal copilot — natural-language search</span></div>
+      <div class="ep"><span class="m post">POST</span><span class="p">/api/v1/copilot/match</span><span class="d">Match a lot to open buyer RFQs</span></div>
+      <div class="ep"><span class="m post">POST</span><span class="p">/api/v1/eudr/dossier</span><span class="d">Create an EUDR DDS dossier</span></div>
+      <div class="ep"><span class="m post">POST</span><span class="p">/api/v1/webhooks</span><span class="d">Subscribe to events with HMAC-signed delivery</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="body">
+  <div class="wrap">
+    <h2>Webhooks</h2>
+    <p>Every payload is signed with <code>X-EC-Signature: sha256=…</code>. Verify with the secret returned at creation. Failed deliveries retry with exponential backoff up to 24 hours.</p>
+    <div class="codeblock">
+<span class="c">// Node — verify a webhook signature</span>
+import crypto from <span class="s">'crypto'</span>;
+const ok = crypto.timingSafeEqual(
+  Buffer.from(<span class="s">'sha256='</span> + crypto.createHmac(<span class="s">'sha256'</span>, secret).update(rawBody).digest(<span class="s">'hex'</span>)),
+  Buffer.from(req.headers[<span class="s">'x-ec-signature'</span>])
+);
+    </div>
+  </div>
+</section>
+
+<section class="body">
+  <div class="wrap">
+    <h2>Plans &amp; rate limits</h2>
+    <div class="grid">
+      <div class="card"><h3>Free</h3><p>60 calls/min · read-only · no copilot</p></div>
+      <div class="card"><h3>Pro · $99/mo</h3><p>600 calls/min · webhooks · 200 copilot calls/day · EUDR dossiers</p></div>
+      <div class="card"><h3>Enterprise</h3><p>6,000 calls/min · unlimited copilot · trust-score bulk export · SSO</p></div>
+    </div>
+    <a href="/pricing.html" class="btn btn-primary" data-ec-cta="api-developers-pricing"><i class="fa-solid fa-arrow-right"></i> See full pricing</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">© Equity Coffee · API v1 · <a href="/api/v1/openapi.json">OpenAPI</a> · <a href="/contact.html?topic=api">Contact API support</a></div>
+</footer>
+<script src="/js/ec-pwa.js" defer></script>
+<script src="/js/ec-analytics.js" defer></script>
+</body>
+</html>

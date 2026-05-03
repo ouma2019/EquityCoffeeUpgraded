@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EUDR-as-a-Service — Audit-ready coffee dossiers in minutes | Equity Coffee</title>
+<meta name="description" content="Generate EUDR-compliant Due Diligence Statements for green coffee in minutes. Geolocation, supply chain, risk score, signed PDF, audit-ready package. From $49/lot.">
+<link rel="canonical" href="https://equitycoffee.coffee/eudr-service.html">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#3E2723">
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="/css/ec-design-system.css">
+<link rel="stylesheet" href="/css/ec-improvements.css">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{--espresso:#3E2723;--cream:#FCFCFA;--accent:#B97732;--sage:#4B5320;--gold:#E2C792;--text:#1A1A1A;--muted:#5C5C5C;--border:#E5E5E0;--parchment:#F7F5F0}
+  body{font-family:'Manrope',system-ui,sans-serif;background:var(--cream);color:var(--text);line-height:1.55}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+  header.site{padding:22px 0;border-bottom:1px solid var(--border);background:#fff}
+  .nav{display:flex;align-items:center;justify-content:space-between}
+  .logo{font-family:'Outfit',sans-serif;font-weight:800;font-size:1.25rem;color:var(--espresso);text-decoration:none}
+  .logo span{color:var(--accent)}
+  .nav nav a{color:var(--muted);text-decoration:none;font-weight:500;margin-left:18px}
+  .hero{padding:90px 0 50px;background:linear-gradient(180deg,#fff,var(--cream));position:relative;overflow:hidden}
+  .hero::before{content:'';position:absolute;inset:0;background:radial-gradient(720px 380px at 80% 0%, rgba(75,83,32,.08), transparent 60%);pointer-events:none}
+  .hero-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center}
+  @media (max-width:980px){.hero-grid{grid-template-columns:1fr}}
+  .eyebrow{display:inline-block;padding:6px 14px;border-radius:999px;background:rgba(75,83,32,.10);color:var(--sage);font-weight:700;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;margin-bottom:14px}
+  h1{font-family:'Outfit',sans-serif;font-weight:800;font-size:clamp(2.2rem,4.5vw,3.4rem);letter-spacing:-.04em;line-height:1.04;color:var(--espresso)}
+  h1 em{font-style:normal;color:var(--sage)}
+  .lede{margin-top:16px;color:var(--muted);max-width:560px;font-size:1.08rem}
+  .cta-row{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:.8rem 1.5rem;border-radius:999px;font-weight:600;text-decoration:none;border:1px solid transparent;transition:transform .15s ease, box-shadow .15s}
+  .btn-primary{background:var(--sage);color:#fff;box-shadow:0 8px 18px rgba(75,83,32,.25)}
+  .btn-outline{border-color:var(--border);background:#fff;color:var(--espresso)}
+  .btn:hover{transform:translateY(-1px)}
+  .visual{position:relative}
+  .preview{background:#fff;border:1px solid var(--border);border-radius:24px;padding:24px;box-shadow:0 30px 60px -20px rgba(62,39,35,.18)}
+  .preview .pv-row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #F4F1EA}
+  .preview .pv-row:last-child{border-bottom:none}
+  .preview .pv-row .lbl{color:var(--muted);font-size:.88rem}
+  .preview .pv-row .val{font-weight:700;color:var(--espresso)}
+  .preview .pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:.78rem;font-weight:700;background:rgba(75,83,32,.10);color:var(--sage);border:1px solid rgba(75,83,32,.18)}
+  .feat{padding:60px 0}
+  h2{font-family:'Outfit',sans-serif;font-weight:700;color:var(--espresso);font-size:2.1rem;letter-spacing:-.025em;max-width:680px}
+  h2 + p{color:var(--muted);max-width:720px;margin-top:10px;margin-bottom:30px}
+  .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+  @media (max-width:880px){.grid{grid-template-columns:1fr}}
+  .card{background:#fff;border:1px solid var(--border);border-radius:18px;padding:26px;transition:border-color .2s, transform .2s}
+  .card:hover{border-color:var(--sage);transform:translateY(-2px)}
+  .card i{font-size:1.4rem;color:var(--sage);margin-bottom:10px}
+  .card h3{font-family:'Outfit',sans-serif;font-size:1.15rem;color:var(--espresso);margin-bottom:6px}
+  .card p{color:var(--muted);font-size:.94rem}
+  .pricing{padding:60px 0;background:var(--parchment)}
+  .price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media (max-width:880px){.price-grid{grid-template-columns:1fr}}
+  .price-card{background:#fff;border:1px solid var(--border);border-radius:22px;padding:28px}
+  .price-card .p{font-family:'Outfit',sans-serif;font-size:2.4rem;font-weight:800;color:var(--espresso);letter-spacing:-.02em;margin:8px 0}
+  .price-card ul{list-style:none;padding:14px 0 0}
+  .price-card li{padding:6px 0;display:flex;gap:10px;color:var(--text);font-size:.94rem}
+  .price-card li i{color:var(--sage);margin-top:6px}
+  footer{padding:40px 0;text-align:center;color:var(--muted);font-size:.9rem;border-top:1px solid var(--border)}
+</style>
+</head>
+<body>
+
+<header class="site"><div class="wrap nav">
+  <a class="logo" href="/">Equity Coffee<span>.</span></a>
+  <nav><a href="/marketplace.html">Marketplace</a><a href="/pricing.html">Pricing</a><a href="/api-developers.html">Developers</a><a href="/login.html">Sign in</a></nav>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap"><div class="hero-grid">
+  <div>
+    <span class="eyebrow"><i class="fa-solid fa-shield-halved"></i> EUDR-as-a-Service</span>
+    <h1>Audit-ready EUDR dossiers <em>in minutes,</em> not months.</h1>
+    <p class="lede">Capture geolocations, supply chain, and producer data once — get a Regulation (EU) 2023/1115-aligned Due Diligence Statement, a signed PDF, and a public proof URL. Available for any operator, not just Equity Coffee deals.</p>
+    <div class="cta-row">
+      <a href="/get-started.html?role=trader&plan=pro" class="btn btn-primary"><i class="fa-solid fa-rocket"></i> Start a dossier</a>
+      <a href="/api-developers.html#eudr" class="btn btn-outline"><i class="fa-solid fa-code"></i> EUDR API</a>
+    </div>
+  </div>
+  <div class="visual">
+    <div class="preview">
+      <div class="pv-row"><span class="lbl">Dossier ID</span><span class="val">EC-DDS-024-001</span></div>
+      <div class="pv-row"><span class="lbl">Producer</span><span class="val">Yirgacheffe Coffee Farmers Coop</span></div>
+      <div class="pv-row"><span class="lbl">Origin</span><span class="val">Yirgacheffe, Ethiopia</span></div>
+      <div class="pv-row"><span class="lbl">Geolocation points</span><span class="val">12 plots</span></div>
+      <div class="pv-row"><span class="lbl">Risk score</span><span class="val"><span class="pill"><i class="fa-solid fa-circle-check"></i> Low (2/100)</span></span></div>
+      <div class="pv-row"><span class="lbl">Status</span><span class="val"><span class="pill"><i class="fa-solid fa-file-signature"></i> Ready for signature</span></span></div>
+      <div class="pv-row"><span class="lbl">Output</span><span class="val">PDF · JSON · Public proof URL</span></div>
+    </div>
+  </div>
+</div></div></section>
+
+<section class="feat"><div class="wrap">
+  <h2>Everything Regulation 2023/1115 actually asks for.</h2>
+  <p>One form, every field. Built for the way coffee actually moves: cooperative → washing station → exporter → importer.</p>
+  <div class="grid">
+    <div class="card"><i class="fa-solid fa-map-location-dot"></i><h3>Geolocation</h3><p>Plot polygons, point coordinates, satellite-ready boundaries. Bulk import via CSV, GeoJSON, or Shapefile.</p></div>
+    <div class="card"><i class="fa-solid fa-people-group"></i><h3>Producer & supply chain</h3><p>Cooperative, washing station, exporter, importer — every step with country, role, and contact captured.</p></div>
+    <div class="card"><i class="fa-solid fa-flask"></i><h3>Commodity</h3><p>HS code, form (cherry/parchment/green), kg, varietal, process, harvest period.</p></div>
+    <div class="card"><i class="fa-solid fa-chart-simple"></i><h3>Risk score</h3><p>Cross-checked against country deforestation risk + plot-level Hansen + Sentinel data. Low / Standard / Negligible.</p></div>
+    <div class="card"><i class="fa-solid fa-file-signature"></i><h3>Signed PDF</h3><p>Branded, audit-ready PDF + JSON + public proof URL with QR. Sign with one click; we keep an immutable hash.</p></div>
+    <div class="card"><i class="fa-solid fa-rotate"></i><h3>Versioned</h3><p>Every dossier is versioned. Updating a single plot keeps full history for the customs auditor.</p></div>
+  </div>
+</div></section>
+
+<section class="pricing"><div class="wrap">
+  <h2>Pricing — pay per dossier or unlimited.</h2>
+  <p>Free for one dossier per 30 days. Most operators move to Pro after their first audit.</p>
+  <div class="price-grid">
+    <div class="price-card">
+      <div class="p">$0</div><div style="color:var(--muted)">Free · 1 dossier / 30 days</div>
+      <ul>
+        <li><i class="fa-solid fa-check"></i> Full schema</li>
+        <li><i class="fa-solid fa-check"></i> Risk scoring</li>
+        <li><i class="fa-solid fa-check"></i> Public proof URL</li>
+      </ul>
+      <a href="/get-started.html" class="btn btn-outline" style="margin-top:18px">Try free</a>
+    </div>
+    <div class="price-card" style="border-color:var(--accent)">
+      <div class="p">$49</div><div style="color:var(--muted)">per dossier · pay-as-you-go</div>
+      <ul>
+        <li><i class="fa-solid fa-check"></i> All Free features</li>
+        <li><i class="fa-solid fa-check"></i> No subscription</li>
+        <li><i class="fa-solid fa-check"></i> Bulk import</li>
+      </ul>
+      <a href="/contact.html?plan=eudr-payg" class="btn btn-primary" style="margin-top:18px">Buy credits</a>
+    </div>
+    <div class="price-card">
+      <div class="p">$499<span style="font-size:1rem;color:var(--muted)"> / mo</span></div><div style="color:var(--muted)">Unlimited dossiers + API</div>
+      <ul>
+        <li><i class="fa-solid fa-check"></i> Unlimited dossiers</li>
+        <li><i class="fa-solid fa-check"></i> Custom branding & fields</li>
+        <li><i class="fa-solid fa-check"></i> EUDR API + webhooks</li>
+      </ul>
+      <a href="/pricing.html" class="btn btn-outline" style="margin-top:18px">See plans</a>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">© Equity Coffee · EUDR module is provided as a tooling layer; final TRACES NT submission is performed by the EU operator.</div></footer>
+<script src="/js/ec-pwa.js" defer></script>
+<script src="/js/ec-analytics.js" defer></script>
+</body>
+</html>

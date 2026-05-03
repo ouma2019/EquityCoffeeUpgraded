@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pricing — Equity Coffee | Free, Pro, Enterprise</title>
+<meta name="description" content="Three plans for the global coffee trade: Free for discovery, Pro for active sourcing, Enterprise for institutional flow. Trust score, AI copilot, EUDR, escrow.">
+<link rel="canonical" href="https://equitycoffee.coffee/pricing.html">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#3E2723">
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="/css/ec-design-system.css">
+<link rel="stylesheet" href="/css/ec-improvements.css">
+<style>
+  :root{
+    --espresso:#3E2723;--cream:#FCFCFA;--parchment:#F7F5F0;
+    --accent:#B97732;--cherry:#B64516;--sage:#4B5320;--gold:#E2C792;
+    --text:#1A1A1A;--muted:#5C5C5C;--border:#E5E5E0;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Manrope',system-ui,sans-serif;background:var(--cream);color:var(--text);line-height:1.55}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+  header.site{padding:24px 0;border-bottom:1px solid var(--border);background:#fff}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .logo{font-family:'Outfit',sans-serif;font-weight:800;font-size:1.25rem;color:var(--espresso);text-decoration:none;letter-spacing:-.02em}
+  .logo span{color:var(--accent);font-weight:700}
+  .nav a{color:var(--muted);text-decoration:none;font-weight:500;margin-left:18px}
+  .nav a:hover{color:var(--espresso)}
+  .nav .btn{margin-left:18px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:.7rem 1.3rem;border-radius:999px;font-weight:600;text-decoration:none;border:1px solid transparent;cursor:pointer;font-size:.95rem;transition:transform .15s ease, box-shadow .15s ease}
+  .btn-primary{background:var(--accent);color:#fff;box-shadow:0 8px 18px rgba(185,119,50,.25)}
+  .btn-primary:hover{transform:translateY(-1px)}
+  .btn-outline{border-color:var(--border);background:#fff;color:var(--espresso)}
+  .btn-outline:hover{border-color:var(--accent)}
+  .hero{padding:80px 0 48px;text-align:center}
+  .eyebrow{display:inline-block;padding:6px 14px;border-radius:999px;background:rgba(185,119,50,.10);color:var(--accent);font-weight:700;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;margin-bottom:18px}
+  .hero h1{font-family:'Outfit',sans-serif;font-weight:800;font-size:clamp(2.2rem,4.5vw,3.6rem);letter-spacing:-.035em;line-height:1.04;margin-bottom:14px;color:var(--espresso)}
+  .hero p{max-width:680px;margin:0 auto;color:var(--muted);font-size:1.08rem}
+  .billing-toggle{margin:30px auto 0;display:inline-flex;background:#fff;border:1px solid var(--border);border-radius:999px;padding:4px}
+  .billing-toggle button{padding:.6rem 1.4rem;border:none;background:transparent;cursor:pointer;border-radius:999px;font-weight:600;color:var(--muted);font-family:inherit}
+  .billing-toggle button.active{background:var(--espresso);color:#fff}
+  .save{background:var(--gold);color:var(--espresso);padding:2px 8px;border-radius:8px;font-size:.7rem;margin-left:6px;font-weight:700}
+  .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;padding:50px 0 80px}
+  @media (max-width: 880px){.grid{grid-template-columns:1fr}}
+  .plan{background:#fff;border:1px solid var(--border);border-radius:24px;padding:32px;display:flex;flex-direction:column;transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease}
+  .plan:hover{transform:translateY(-3px);box-shadow:0 24px 50px -16px rgba(62,39,35,.12)}
+  .plan.featured{border-color:var(--accent);box-shadow:0 24px 60px -16px rgba(185,119,50,.22);position:relative}
+  .plan.featured::before{content:'Most popular';position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--accent);color:#fff;padding:5px 14px;border-radius:999px;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+  .plan h3{font-family:'Outfit',sans-serif;font-size:1.55rem;font-weight:700;color:var(--espresso);margin-bottom:6px}
+  .plan .desc{color:var(--muted);font-size:.95rem;margin-bottom:18px;min-height:48px}
+  .price{font-family:'Outfit',sans-serif;font-size:3rem;font-weight:800;color:var(--espresso);letter-spacing:-.02em;line-height:1}
+  .price-suffix{font-size:1rem;color:var(--muted);font-weight:500}
+  .annual-note{font-size:.85rem;color:var(--muted);margin-top:6px}
+  .features{margin:24px 0 24px;padding:0;list-style:none;flex:1}
+  .features li{padding:8px 0;display:flex;gap:10px;align-items:flex-start;color:var(--text);font-size:.95rem;border-top:1px solid #F4F1EA}
+  .features li:first-child{border-top:none}
+  .features li i{color:var(--sage);margin-top:3px;font-size:.85rem;flex:0 0 18px}
+  .features li.dim{color:var(--muted)}
+  .features li.dim i{color:#C0BBB0}
+  .compare{padding:50px 0;border-top:1px solid var(--border)}
+  .compare h2{font-family:'Outfit',sans-serif;text-align:center;color:var(--espresso);font-size:2rem;font-weight:700;margin-bottom:30px;letter-spacing:-.02em}
+  .compare table{width:100%;border-collapse:collapse;font-size:.92rem}
+  .compare th,.compare td{padding:14px 12px;border-bottom:1px solid var(--border);text-align:left}
+  .compare th{font-weight:700;background:var(--parchment);color:var(--espresso)}
+  .compare th.center,.compare td.center{text-align:center}
+  .compare i.fa-check{color:var(--sage)}
+  .compare i.fa-xmark{color:#C0BBB0}
+  .faq{padding:60px 0}
+  .faq h2{font-family:'Outfit',sans-serif;text-align:center;color:var(--espresso);font-size:2rem;font-weight:700;margin-bottom:30px;letter-spacing:-.02em}
+  details{background:#fff;border:1px solid var(--border);border-radius:16px;padding:18px 22px;margin-bottom:12px}
+  summary{cursor:pointer;font-weight:600;color:var(--espresso);font-family:'Outfit',sans-serif;font-size:1.02rem}
+  details[open]{border-color:var(--accent)}
+  details p{margin-top:10px;color:var(--muted)}
+  footer{padding:40px 0;text-align:center;color:var(--muted);font-size:.9rem;border-top:1px solid var(--border)}
+</style>
+</head>
+<body>
+<a class="ec-skip-link" href="#main">Skip to content</a>
+
+<header class="site">
+  <div class="wrap nav">
+    <a href="/" class="logo">Equity Coffee<span>.</span></a>
+    <nav style="display:flex;align-items:center">
+      <a href="/marketplace.html">Marketplace</a>
+      <a href="/coffee-pulse.html">Coffee&nbsp;Pulse</a>
+      <a href="/api-developers.html">Developers</a>
+      <a href="/login.html">Sign in</a>
+      <a href="/get-started.html" class="btn btn-primary" data-ec-cta="pricing-header-start"><i class="fa-solid fa-rocket"></i> Get started</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero wrap">
+  <span class="eyebrow"><i class="fa-solid fa-mug-hot"></i> Pricing</span>
+  <h1>Pricing that scales with the trade.</h1>
+  <p>Start free for discovery. Upgrade when you're closing real volume. Equity Coffee monetizes <b>trust and outcomes</b>, not access.</p>
+  <div class="billing-toggle" role="tablist" aria-label="Billing period">
+    <button class="active" data-bill="monthly" role="tab" aria-selected="true">Monthly</button>
+    <button data-bill="annual" role="tab" aria-selected="false">Annual <span class="save">save 17%</span></button>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="grid">
+    <!-- Free -->
+    <article class="plan" data-testid="plan-free">
+      <h3>Free</h3>
+      <p class="desc">For discovery, evaluation, and lightweight buying.</p>
+      <div><span class="price" data-price-monthly="0" data-price-annual="0">$0</span><span class="price-suffix"> / month</span></div>
+      <div class="annual-note">No credit card required.</div>
+      <ul class="features">
+        <li><i class="fa-solid fa-check"></i> Browse 5 verified lots</li>
+        <li><i class="fa-solid fa-check"></i> 3 contact unlocks / month</li>
+        <li><i class="fa-solid fa-check"></i> Basic trust score</li>
+        <li><i class="fa-solid fa-check"></i> 1 EUDR dossier / 30 days</li>
+        <li><i class="fa-solid fa-check"></i> Monthly market reports</li>
+        <li><i class="fa-solid fa-check"></i> 5 AI Copilot queries / day</li>
+        <li class="dim"><i class="fa-solid fa-xmark"></i> Public API</li>
+        <li class="dim"><i class="fa-solid fa-xmark"></i> Webhooks</li>
+        <li><i class="fa-solid fa-percent"></i> Escrow fee: 1.5%</li>
+      </ul>
+      <a href="/get-started.html?plan=free" class="btn btn-outline" data-ec-cta="pricing-free-start">Start free <i class="fa-solid fa-arrow-right"></i></a>
+    </article>
+
+    <!-- Pro -->
+    <article class="plan featured" data-testid="plan-pro">
+      <h3>Pro</h3>
+      <p class="desc">For active sourcing teams and growing traders.</p>
+      <div><span class="price" data-price-monthly="99" data-price-annual="82">$99</span><span class="price-suffix"> / month</span></div>
+      <div class="annual-note" data-annual-note>Billed monthly · or $990/yr (save $198)</div>
+      <ul class="features">
+        <li><i class="fa-solid fa-check"></i> Unlimited verified lots</li>
+        <li><i class="fa-solid fa-check"></i> 50 contact unlocks / month</li>
+        <li><i class="fa-solid fa-check"></i> Full trust score breakdown</li>
+        <li><i class="fa-solid fa-check"></i> Unlimited EUDR dossiers</li>
+        <li><i class="fa-solid fa-check"></i> Logistics quotes & shipping estimator</li>
+        <li><i class="fa-solid fa-check"></i> Weekly market intelligence</li>
+        <li><i class="fa-solid fa-check"></i> 200 AI Copilot queries / day</li>
+        <li><i class="fa-solid fa-check"></i> Public API (600 calls/min)</li>
+        <li><i class="fa-solid fa-check"></i> Webhooks</li>
+        <li><i class="fa-solid fa-percent"></i> Escrow fee: 1.0%</li>
+      </ul>
+      <a href="/get-started.html?plan=pro" class="btn btn-primary" data-ec-cta="pricing-pro-start">Start 14-day trial <i class="fa-solid fa-arrow-right"></i></a>
+    </article>
+
+    <!-- Enterprise -->
+    <article class="plan" data-testid="plan-enterprise">
+      <h3>Enterprise</h3>
+      <p class="desc">For institutional buyers, exporters, and supply-chain teams.</p>
+      <div><span class="price" data-price-monthly="499" data-price-annual="416">$499</span><span class="price-suffix"> / month</span></div>
+      <div class="annual-note" data-annual-note>Billed monthly · or $4,990/yr (save $998)</div>
+      <ul class="features">
+        <li><i class="fa-solid fa-check"></i> Everything in Pro</li>
+        <li><i class="fa-solid fa-check"></i> Unlimited contact unlocks</li>
+        <li><i class="fa-solid fa-check"></i> Trust score API + bulk export</li>
+        <li><i class="fa-solid fa-check"></i> Custom EUDR fields & branding</li>
+        <li><i class="fa-solid fa-check"></i> Real-time intelligence + CSV/API export</li>
+        <li><i class="fa-solid fa-check"></i> Unlimited AI Copilot</li>
+        <li><i class="fa-solid fa-check"></i> Public API (6,000 calls/min)</li>
+        <li><i class="fa-solid fa-check"></i> Single sign-on (SAML/OIDC)</li>
+        <li><i class="fa-solid fa-check"></i> Dedicated success manager</li>
+        <li><i class="fa-solid fa-percent"></i> Escrow fee: 0.5%</li>
+      </ul>
+      <a href="/contact.html?plan=enterprise" class="btn btn-outline" data-ec-cta="pricing-enterprise-contact">Talk to sales <i class="fa-solid fa-arrow-right"></i></a>
+    </article>
+  </div>
+</section>
+
+<section class="compare wrap">
+  <h2>Detailed comparison</h2>
+  <div style="overflow-x:auto">
+  <table>
+    <thead><tr><th>Feature</th><th class="center">Free</th><th class="center">Pro</th><th class="center">Enterprise</th></tr></thead>
+    <tbody>
+      <tr><td>Browse verified lots</td><td class="center">5</td><td class="center">Unlimited</td><td class="center">Unlimited</td></tr>
+      <tr><td>Contact unlocks per month</td><td class="center">3</td><td class="center">50</td><td class="center">Unlimited</td></tr>
+      <tr><td>Trust Score (verified suppliers)</td><td class="center">Basic</td><td class="center">Full breakdown</td><td class="center">API + bulk</td></tr>
+      <tr><td>AI Deal Copilot queries / day</td><td class="center">5</td><td class="center">200</td><td class="center">Unlimited</td></tr>
+      <tr><td>EUDR dossiers</td><td class="center">1 / 30 days</td><td class="center">Unlimited</td><td class="center">Unlimited + custom</td></tr>
+      <tr><td>Logistics quotes</td><td class="center"><i class="fa-solid fa-xmark"></i></td><td class="center"><i class="fa-solid fa-check"></i></td><td class="center"><i class="fa-solid fa-check"></i></td></tr>
+      <tr><td>Market intelligence</td><td class="center">Monthly</td><td class="center">Weekly</td><td class="center">Real-time + API</td></tr>
+      <tr><td>Public API access</td><td class="center"><i class="fa-solid fa-xmark"></i></td><td class="center">600/min</td><td class="center">6,000/min</td></tr>
+      <tr><td>Webhooks</td><td class="center"><i class="fa-solid fa-xmark"></i></td><td class="center"><i class="fa-solid fa-check"></i></td><td class="center"><i class="fa-solid fa-check"></i></td></tr>
+      <tr><td>SSO / SAML</td><td class="center"><i class="fa-solid fa-xmark"></i></td><td class="center"><i class="fa-solid fa-xmark"></i></td><td class="center"><i class="fa-solid fa-check"></i></td></tr>
+      <tr><td>Dedicated success manager</td><td class="center"><i class="fa-solid fa-xmark"></i></td><td class="center"><i class="fa-solid fa-xmark"></i></td><td class="center"><i class="fa-solid fa-check"></i></td></tr>
+      <tr><td><strong>Escrow fee on closed deals</strong></td><td class="center">1.5%</td><td class="center">1.0%</td><td class="center">0.5%</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section class="faq wrap">
+  <h2>Common questions</h2>
+  <details><summary>Why charge an escrow fee instead of a listing fee?</summary><p>Listing fees punish suppliers for showing up. We charge only when a deal closes — incentives stay aligned with your outcomes.</p></details>
+  <details><summary>Can I switch between monthly and annual at any time?</summary><p>Yes. Annual saves ~17%. You can upgrade or downgrade anytime from billing.</p></details>
+  <details><summary>How does the AI Deal Copilot quota work?</summary><p>Each natural-language search counts as one query. Refining a query within 60 seconds doesn't double-count.</p></details>
+  <details><summary>Is the EUDR dossier flow accepted by EU customs?</summary><p>The dossier captures every field required by Regulation (EU) 2023/1115. Final submission is performed by the EU operator under their TRACES NT account; we provide the audit-ready package.</p></details>
+  <details><summary>What happens to my data if I cancel?</summary><p>You can export everything (lots, contracts, deals, dossiers) via CSV/JSON before cancelling. After 90 days inactive accounts are anonymised; before that, all data is retained.</p></details>
+  <details><summary>Do you offer non-profit / cooperative pricing?</summary><p>Yes — verified producer cooperatives and certified non-profits get Pro free. <a href="/contact.html?topic=coop">Apply here</a>.</p></details>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">© Equity Coffee. <a href="/terms.html" style="color:inherit">Terms</a> · <a href="/privacy.html" style="color:inherit">Privacy</a> · <a href="/api-developers.html" style="color:inherit">Developers</a></div>
+</footer>
+
+<script src="/js/ec-pwa.js" defer></script>
+<script src="/js/ec-analytics.js" defer></script>
+<script>
+  // Billing toggle
+  const buttons = document.querySelectorAll('.billing-toggle button');
+  const prices  = document.querySelectorAll('[data-price-monthly]');
+  const notes   = document.querySelectorAll('[data-annual-note]');
+  buttons.forEach(b => b.addEventListener('click', () => {
+    buttons.forEach(x => { x.classList.remove('active'); x.setAttribute('aria-selected','false'); });
+    b.classList.add('active'); b.setAttribute('aria-selected','true');
+    const annual = b.dataset.bill === 'annual';
+    prices.forEach(p => {
+      const v = annual ? p.dataset.priceAnnual : p.dataset.priceMonthly;
+      p.textContent = '$' + v;
+    });
+    if (window.ec) window.ec.track('pricing.toggle', { period: b.dataset.bill });
+  }));
+</script>
+</body>
+</html>

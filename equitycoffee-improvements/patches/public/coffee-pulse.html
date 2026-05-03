@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Coffee Pulse — Live Specialty Coffee Trade Stats | Equity Coffee</title>
+<meta name="description" content="Live numbers from the global specialty coffee trade — verified lots, origins active, RFQs opened, kilograms moved. Refreshed hourly. Free public dashboard.">
+<link rel="canonical" href="https://equitycoffee.coffee/coffee-pulse.html">
+<meta property="og:title" content="Coffee Pulse — Live Specialty Coffee Trade Stats">
+<meta property="og:description" content="Live numbers from the global specialty coffee trade. Verified lots, origins active, RFQs, kg moved. Free public dashboard from Equity Coffee.">
+<meta property="og:image" content="https://equitycoffee.coffee/images/og-coffee-pulse.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#3E2723">
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="/css/ec-design-system.css">
+<link rel="stylesheet" href="/css/ec-improvements.css">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{--espresso:#3E2723;--cream:#FCFCFA;--accent:#B97732;--sage:#4B5320;--gold:#E2C792;--text:#1A1A1A;--muted:#5C5C5C;--border:#E5E5E0;--parchment:#F7F5F0}
+  body{font-family:'Manrope',system-ui,sans-serif;background:var(--cream);color:var(--text);line-height:1.55}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+  header.site{padding:22px 0;border-bottom:1px solid var(--border);background:#fff}
+  .nav{display:flex;align-items:center;justify-content:space-between}
+  .logo{font-family:'Outfit',sans-serif;font-weight:800;font-size:1.25rem;color:var(--espresso);text-decoration:none;letter-spacing:-.02em}
+  .logo span{color:var(--accent)}
+  .nav nav a{color:var(--muted);text-decoration:none;font-weight:500;margin-left:18px}
+  .nav nav a:hover{color:var(--espresso)}
+  .hero{padding:70px 0 30px;background:linear-gradient(180deg, #fff, var(--cream));position:relative;overflow:hidden}
+  .hero::before{content:'';position:absolute;inset:0;background:radial-gradient(800px 380px at 75% 0%, rgba(226,199,146,.18), transparent 60%);pointer-events:none}
+  .eyebrow{display:inline-block;padding:6px 14px;border-radius:999px;background:rgba(75,83,32,.10);color:var(--sage);font-weight:700;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;margin-bottom:14px}
+  .hero h1{font-family:'Outfit',sans-serif;font-weight:800;font-size:clamp(2rem,4vw,3.4rem);letter-spacing:-.035em;color:var(--espresso);max-width:880px;line-height:1.05}
+  .hero p{margin-top:14px;color:var(--muted);max-width:720px;font-size:1.05rem}
+  .updated{margin-top:14px;font-size:.85rem;color:var(--muted)}
+  .updated b{color:var(--sage)}
+  .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;padding:48px 0}
+  @media (max-width:980px){.stats{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:560px){.stats{grid-template-columns:1fr}}
+  .stat{background:#fff;border:1px solid var(--border);border-radius:22px;padding:28px;transition:transform .2s ease, border-color .2s ease}
+  .stat:hover{transform:translateY(-3px);border-color:var(--accent)}
+  .stat .label{color:var(--muted);font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;font-weight:700}
+  .stat .value{font-family:'Outfit',sans-serif;font-size:2.6rem;font-weight:800;color:var(--espresso);letter-spacing:-.025em;margin-top:6px;line-height:1;font-variant-numeric:tabular-nums}
+  .stat .delta{margin-top:6px;font-size:.85rem;color:var(--sage)}
+  .stat .delta.down{color:#B64516}
+  .grid2{display:grid;grid-template-columns:1.4fr 1fr;gap:22px}
+  @media (max-width:980px){.grid2{grid-template-columns:1fr}}
+  .panel{background:#fff;border:1px solid var(--border);border-radius:22px;padding:28px}
+  .panel h2{font-family:'Outfit',sans-serif;font-weight:700;color:var(--espresso);font-size:1.4rem;margin-bottom:16px;letter-spacing:-.02em}
+  .origin-grid{display:grid;grid-template-columns:repeat(auto-fill, minmax(140px, 1fr));gap:10px}
+  .origin{padding:14px;background:var(--parchment);border-radius:14px}
+  .origin .name{font-weight:700;color:var(--espresso);font-size:.95rem}
+  .origin .kg{margin-top:4px;color:var(--muted);font-size:.85rem;font-variant-numeric:tabular-nums}
+  .legend{margin-top:14px;font-size:.85rem;color:var(--muted)}
+  .footer{padding:60px 0;border-top:1px solid var(--border);text-align:center;color:var(--muted);font-size:.9rem;margin-top:60px}
+  .trust-explainer{padding:60px 0;background:var(--parchment);border-top:1px solid var(--border)}
+  .trust-explainer h2{font-family:'Outfit',sans-serif;font-weight:700;color:var(--espresso);font-size:2rem;letter-spacing:-.025em;margin-bottom:14px;max-width:700px}
+  .trust-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
+  @media (max-width:880px){.trust-cards{grid-template-columns:1fr}}
+  .tcard{background:#fff;padding:22px;border-radius:18px;border:1px solid var(--border)}
+  .tcard h3{font-family:'Outfit',sans-serif;font-size:1.1rem;color:var(--espresso);margin-bottom:6px}
+  .tcard p{color:var(--muted);font-size:.92rem}
+  .skeleton{display:inline-block;height:1em;width:6ch;background:linear-gradient(90deg,#eee,#f6f6f6,#eee);background-size:200% 100%;animation:skel 1.4s linear infinite;border-radius:6px}
+  @keyframes skel{0%{background-position:200% 0}100%{background-position:-200% 0}}
+</style>
+</head>
+<body>
+<a class="ec-skip-link" href="#main">Skip to content</a>
+
+<header class="site">
+  <div class="wrap nav">
+    <a href="/" class="logo">Equity Coffee<span>.</span></a>
+    <nav><a href="/marketplace.html">Marketplace</a><a href="/pricing.html">Pricing</a><a href="/api-developers.html">Developers</a><a href="/login.html">Sign in</a></nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow"><i class="fa-solid fa-wave-square"></i> Coffee Pulse</span>
+    <h1>The live state of specialty coffee — public, free, refreshed hourly.</h1>
+    <p>Every number on this page is computed from real activity on Equity Coffee — lots published, RFQs opened, kilograms allocated, deals settled. Use it for research, journalism, or to settle a bet.</p>
+    <div class="updated">As of <b id="updated">—</b> · refreshed every hour</div>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="stats" id="stats">
+    <div class="stat"><div class="label">Verified lots live</div><div class="value" data-stat="lots_live"><span class="skeleton"></span></div><div class="delta" data-delta="lots_live">—</div></div>
+    <div class="stat"><div class="label">Verified suppliers</div><div class="value" data-stat="suppliers"><span class="skeleton"></span></div><div class="delta" data-delta="suppliers">—</div></div>
+    <div class="stat"><div class="label">RFQs opened (30d)</div><div class="value" data-stat="rfqs_30d"><span class="skeleton"></span></div><div class="delta" data-delta="rfqs_30d">—</div></div>
+    <div class="stat"><div class="label">Kilograms moved (YTD)</div><div class="value" data-stat="kg_ytd"><span class="skeleton"></span></div><div class="delta" data-delta="kg_ytd">—</div></div>
+  </div>
+</section>
+
+<section class="wrap" style="padding-bottom:60px">
+  <div class="grid2">
+    <div class="panel">
+      <h2>Top origins by activity (30 days)</h2>
+      <div id="origins" class="origin-grid"><div style="grid-column:1/-1;color:var(--muted)">Loading…</div></div>
+      <div class="legend">Activity = lots published + RFQs opened. Bigger = more demand.</div>
+    </div>
+    <div class="panel">
+      <h2>Average cupping score by origin</h2>
+      <div id="scores" class="origin-grid"><div style="grid-column:1/-1;color:var(--muted)">Loading…</div></div>
+      <div class="legend">Rolling 30-day average across published lots with a score.</div>
+    </div>
+  </div>
+</section>
+
+<section class="trust-explainer" id="trust">
+  <div class="wrap">
+    <span class="eyebrow"><i class="fa-solid fa-shield-halved"></i> Open Trust Standard</span>
+    <h2>The Equity Coffee Open Trust Score is published methodology — and you can use it.</h2>
+    <p style="color:var(--muted);max-width:760px">A 0–100 score per supplier, recomputed every six hours from verification, document completeness, on-time-shipment rate, dispute outcomes, response time, and repeat-buyer share. We published the formula under CC BY 4.0 so the industry can adopt one standard instead of fragmenting.</p>
+    <div class="trust-cards">
+      <div class="tcard"><h3>Why open?</h3><p>One standard helps buyers compare suppliers across platforms. We'd rather have many platforms using the same score than ours alone.</p></div>
+      <div class="tcard"><h3>Components &amp; weights</h3><p>Verification 20 · Documents 15 · On-time 25 · Disputes 15 · Response 15 · Repeat 10. Capped at 100.</p></div>
+      <div class="tcard"><h3>Use it</h3><p>The full methodology and a public endpoint are at <a href="/api/v1/trust-score" style="color:var(--accent)">/api/v1/trust-score</a>. CSCB / CQI / SCA scores can be submitted via the partner endpoint.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer wrap">
+  © Equity Coffee · Coffee Pulse data is aggregated; individual supplier or buyer information is never exposed.
+</footer>
+
+<script src="/js/ec-pwa.js" defer></script>
+<script src="/js/ec-analytics.js" defer></script>
+<script>
+(async function(){
+  const fmt = new Intl.NumberFormat('en-US');
+  const $ = sel => document.querySelector(sel);
+  function setStat(name, value){
+    const el = document.querySelector(`[data-stat="${name}"]`);
+    if (el) el.textContent = (typeof value === 'number') ? fmt.format(value) : value;
+  }
+  function setDelta(name, txt){
+    const el = document.querySelector(`[data-delta="${name}"]`);
+    if (el) el.textContent = txt || '';
+  }
+  try{
+    const r = await fetch('/api/pulse_stats.php', { cache:'no-store' });
+    const j = await r.json();
+    if(!j.ok) throw new Error('Bad response');
+    const s = j.stats || {};
+    setStat('lots_live', s.lots_live ?? '—');
+    setStat('suppliers', s.suppliers ?? '—');
+    setStat('rfqs_30d', s.rfqs_30d ?? '—');
+    setStat('kg_ytd', s.kg_ytd ?? '—');
+    setDelta('lots_live', s.lots_live_delta ? (s.lots_live_delta>0?'+'+s.lots_live_delta:s.lots_live_delta)+' vs last week' : '');
+    setDelta('rfqs_30d', s.rfqs_delta ? (s.rfqs_delta>0?'+'+s.rfqs_delta:s.rfqs_delta)+' vs last 30d' : '');
+    document.getElementById('updated').textContent = new Date(s.updated_at || Date.now()).toLocaleString();
+
+    // Origins
+    const og = document.getElementById('origins');
+    og.innerHTML = '';
+    (s.origins || []).slice(0,12).forEach(o => {
+      const d = document.createElement('div'); d.className='origin';
+      d.innerHTML = `<div class="name">${o.country}</div><div class="kg">${fmt.format(o.activity)} acts</div>`;
+      og.appendChild(d);
+    });
+    if(!og.children.length) og.innerHTML = '<div style="grid-column:1/-1;color:var(--muted)">No data yet.</div>';
+
+    // Scores
+    const sg = document.getElementById('scores');
+    sg.innerHTML = '';
+    (s.scores || []).slice(0,12).forEach(o => {
+      const d = document.createElement('div'); d.className='origin';
+      d.innerHTML = `<div class="name">${o.country}</div><div class="kg">${o.avg_score? o.avg_score.toFixed(1):'—'} avg</div>`;
+      sg.appendChild(d);
+    });
+    if(!sg.children.length) sg.innerHTML = '<div style="grid-column:1/-1;color:var(--muted)">No data yet.</div>';
+
+    if (window.ec) window.ec.track('coffee_pulse.viewed', { lots_live: s.lots_live });
+  }catch(e){
+    document.querySelectorAll('[data-stat]').forEach(el => el.textContent = '—');
+    document.getElementById('updated').textContent = '— (offline)';
+    console.warn(e);
+  }
+})();
+</script>
+</body>
+</html>

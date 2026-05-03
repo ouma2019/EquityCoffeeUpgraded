@@ -88,7 +88,7 @@ function rate_limit(string $bucket, int $max, int $windowSeconds, ?string $keyOv
 
     if (RATE_BACKEND === 'apcu' && function_exists('apcu_inc')) {
         $count = apcu_inc("rl:$hash", 1, $ok, $windowSeconds);
-        if ($count > $max) return rate_limit_block($bucket, $max);
+        if ($count > $max) { rate_limit_block($bucket, $max); return; }
         return;
     }
 

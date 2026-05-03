@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Equity Coffee — Buy & Sell Verified Specialty Coffee Globally</title>
+<meta name="description" content="The trade layer for specialty coffee. Discover verified lots, RFQs, EUDR-ready documentation, the Open Trust Score, and an AI deal copilot. 30+ origins.">
+<link rel="canonical" href="https://equitycoffee.coffee/">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#3E2723">
+<meta property="og:title" content="Equity Coffee — Buy & Sell Verified Specialty Coffee Globally">
+<meta property="og:description" content="The trade layer for specialty coffee. Verified lots, EUDR-ready documentation, Open Trust Score, AI deal copilot.">
+<meta property="og:image" content="https://equitycoffee.coffee/images/og-equitycoffee.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="/css/ec-design-system.css">
+<link rel="stylesheet" href="/css/ec-improvements.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","name":"Equity Coffee","url":"https://equitycoffee.coffee","logo":"https://equitycoffee.coffee/images/logo.png","sameAs":["https://www.linkedin.com/company/equitycoffee"]}
+</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--espresso:#3E2723;--cream:#FCFCFA;--accent:#B97732;--cherry:#B64516;--sage:#4B5320;--gold:#E2C792;--text:#1A1A1A;--muted:#5C5C5C;--border:#E5E5E0;--parchment:#F7F5F0}
+body{font-family:'Manrope',system-ui,sans-serif;background:var(--cream);color:var(--text);line-height:1.55}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+header.site{padding:20px 0;background:#fff;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:50}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-family:'Outfit',sans-serif;font-weight:800;font-size:1.3rem;color:var(--espresso);text-decoration:none;letter-spacing:-.02em}
+.logo span{color:var(--accent)}
+.nav nav{display:flex;align-items:center;gap:18px}
+.nav nav a{color:var(--muted);text-decoration:none;font-weight:500}
+.nav nav a:hover{color:var(--espresso)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:.7rem 1.3rem;border-radius:999px;font-weight:600;text-decoration:none;border:1px solid transparent;transition:transform .15s, box-shadow .15s;font-size:.95rem;cursor:pointer}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 8px 18px rgba(185,119,50,.22)}
+.btn-primary:hover{transform:translateY(-1px)}
+.btn-outline{border-color:var(--border);background:#fff;color:var(--espresso)}
+.btn-outline:hover{border-color:var(--accent)}
+
+/* HERO — single, focused */
+.hero{padding:90px 0 70px;background:linear-gradient(180deg, #fff, var(--cream));position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(900px 400px at 80% 0%, rgba(226,199,146,.18), transparent 60%);pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:50px;align-items:center;position:relative}
+@media (max-width:980px){.hero-grid{grid-template-columns:1fr}}
+.eyebrow{display:inline-block;padding:6px 14px;border-radius:999px;background:rgba(185,119,50,.10);color:var(--accent);font-weight:700;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;margin-bottom:16px}
+h1{font-family:'Outfit',sans-serif;font-weight:800;font-size:clamp(2.4rem,4.8vw,3.8rem);letter-spacing:-.04em;line-height:1.02;color:var(--espresso)}
+h1 em{font-style:normal;color:var(--accent)}
+.lede{margin-top:18px;color:var(--muted);max-width:560px;font-size:1.1rem}
+.cta-row{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.trust-strip{display:flex;gap:18px;margin-top:28px;color:var(--muted);font-size:.88rem;flex-wrap:wrap}
+.trust-strip span{display:inline-flex;align-items:center;gap:6px}
+.trust-strip i{color:var(--sage)}
+
+/* TRADE FLOW visual on the right */
+.flow{background:#fff;border:1px solid var(--border);border-radius:24px;padding:8px;box-shadow:0 30px 60px -20px rgba(62,39,35,.10);overflow:hidden}
+.flow-step{display:grid;grid-template-columns:48px 1fr auto;gap:14px;padding:14px;border-radius:16px;transition:background .2s}
+.flow-step + .flow-step{border-top:1px solid #F4F1EA}
+.flow-step:hover{background:var(--parchment)}
+.flow-icon{width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,var(--gold),#F5EAD6);display:flex;align-items:center;justify-content:center;color:var(--espresso);font-size:1.1rem}
+.flow-title{font-family:'Outfit',sans-serif;font-weight:700;color:var(--espresso);font-size:.98rem}
+.flow-desc{color:var(--muted);font-size:.84rem;margin-top:2px}
+.flow-step .pill{align-self:center;background:rgba(75,83,32,.10);color:var(--sage);padding:3px 10px;border-radius:999px;font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+
+/* AI Copilot block */
+.copilot-section{padding:70px 0;background:#fff;border-top:1px solid var(--border)}
+.copilot-section h2{font-family:'Outfit',sans-serif;color:var(--espresso);font-size:2rem;letter-spacing:-.025em;margin-bottom:8px;font-weight:700}
+.copilot-section p{color:var(--muted);max-width:680px;margin-bottom:24px}
+
+/* ROLES */
+.roles{padding:80px 0;background:var(--parchment);border-top:1px solid var(--border)}
+.roles h2{font-family:'Outfit',sans-serif;text-align:center;color:var(--espresso);font-size:2.2rem;letter-spacing:-.025em;font-weight:700}
+.roles p.sub{text-align:center;color:var(--muted);max-width:600px;margin:10px auto 36px}
+.role-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media (max-width:880px){.role-grid{grid-template-columns:1fr}}
+.role-card{background:#fff;border:1px solid var(--border);border-radius:22px;padding:32px;text-align:left;text-decoration:none;color:inherit;transition:border-color .2s, transform .2s}
+.role-card:hover{border-color:var(--accent);transform:translateY(-3px)}
+.role-card .ic{width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,var(--gold),#F5EAD6);display:flex;align-items:center;justify-content:center;font-size:1.2rem;color:var(--espresso);margin-bottom:16px}
+.role-card h3{font-family:'Outfit',sans-serif;color:var(--espresso);font-size:1.22rem;font-weight:700;margin-bottom:6px}
+.role-card p{color:var(--muted);font-size:.95rem}
+.role-card .arrow{color:var(--accent);margin-top:14px;font-weight:700;font-size:.9rem;display:inline-flex;align-items:center;gap:6px}
+
+footer{padding:60px 0;border-top:1px solid var(--border);text-align:center;color:var(--muted);font-size:.9rem}
+</style>
+</head>
+<body>
+<a class="ec-skip-link" href="#main">Skip to content</a>
+
+<header class="site"><div class="wrap nav">
+  <a class="logo" href="/">Equity Coffee<span>.</span></a>
+  <nav>
+    <a href="/marketplace.html">Marketplace</a>
+    <a href="/coffee-pulse.html">Pulse</a>
+    <a href="/eudr-service.html">EUDR</a>
+    <a href="/api-developers.html">Developers</a>
+    <a href="/pricing.html">Pricing</a>
+    <a href="/login.html">Sign in</a>
+    <a href="/get-started.html" class="btn btn-primary" data-ec-cta="home-header-start">Get started <i class="fa-solid fa-arrow-right"></i></a>
+  </nav>
+</div></header>
+
+<main id="main">
+
+<!-- 1) HERO -->
+<section class="hero"><div class="wrap"><div class="hero-grid">
+  <div>
+    <span class="eyebrow"><i class="fa-solid fa-globe"></i> Global Coffee Trade</span>
+    <h1>Find the market. Find the coffee. <em>Globally.</em></h1>
+    <p class="lede">Equity Coffee connects farmers, traders, and roasters with verified lots, EUDR-ready documentation, an Open Trust Score on every supplier, and an AI deal copilot that finds your next coffee in plain English.</p>
+    <div class="cta-row">
+      <a href="/marketplace.html" class="btn btn-primary" data-ec-cta="home-hero-buyer"><i class="fa-solid fa-mug-hot"></i> I'm a buyer</a>
+      <a href="/get-started.html?role=seller" class="btn btn-outline" data-ec-cta="home-hero-seller"><i class="fa-solid fa-seedling"></i> I'm a seller</a>
+    </div>
+    <div class="trust-strip">
+      <span><i class="fa-solid fa-shield-halved"></i> Open Trust Score</span>
+      <span><i class="fa-solid fa-file-shield"></i> EUDR-ready</span>
+      <span><i class="fa-solid fa-handshake"></i> Escrow on every deal</span>
+      <span><i class="fa-solid fa-bolt"></i> Live marketplace</span>
+    </div>
+  </div>
+  <div>
+    <div class="flow">
+      <div class="flow-step"><div class="flow-icon"><i class="fa-solid fa-magnifying-glass"></i></div><div><div class="flow-title">Discover</div><div class="flow-desc">Filter by origin, score, process, EUDR status</div></div><span class="pill">Step 1</span></div>
+      <div class="flow-step"><div class="flow-icon"><i class="fa-solid fa-flask"></i></div><div><div class="flow-title">Sample &amp; verify</div><div class="flow-desc">Request samples; review evaluator scores</div></div><span class="pill">Step 2</span></div>
+      <div class="flow-step"><div class="flow-icon"><i class="fa-solid fa-file-signature"></i></div><div><div class="flow-title">Contract</div><div class="flow-desc">Versioned contracts with milestones &amp; e-sign</div></div><span class="pill">Step 3</span></div>
+      <div class="flow-step"><div class="flow-icon"><i class="fa-solid fa-vault"></i></div><div><div class="flow-title">Escrow &amp; ship</div><div class="flow-desc">Funds held; logistics tracked end-to-end</div></div><span class="pill">Step 4</span></div>
+      <div class="flow-step"><div class="flow-icon"><i class="fa-solid fa-arrow-trend-up"></i></div><div><div class="flow-title">Settle &amp; review</div><div class="flow-desc">Trust score updates · repeat-buyer share grows</div></div><span class="pill">Step 5</span></div>
+    </div>
+  </div>
+</div></div></section>
+
+<!-- 2) AI Copilot -->
+<section class="copilot-section"><div class="wrap">
+  <div style="max-width:780px;margin-bottom:20px">
+    <span class="eyebrow"><i class="fa-solid fa-sparkles"></i> AI Deal Copilot</span>
+    <h2>Find your next coffee in plain English.</h2>
+    <p>Type what you want — origin, score, process, price, availability, EUDR — the copilot finds matching lots, ranks them, and tells you why each one fits.</p>
+  </div>
+  <div id="ec-copilot"></div>
+  <div style="margin-top:14px;color:var(--muted);font-size:.88rem">Free plan: 5 queries/day · Pro: 200/day · Enterprise: unlimited. <a href="/pricing.html" style="color:var(--accent)">See plans</a></div>
+</div></section>
+
+<!-- 3) Roles -->
+<section class="roles"><div class="wrap">
+  <h2>Pick your path</h2>
+  <p class="sub">Five-minute onboarding. We'll route you to a marketplace, a dashboard, or a producer flow tailored to what you do.</p>
+  <div class="role-grid">
+    <a class="role-card" href="/get-started.html?role=farmer" data-ec-cta="home-role-farmer">
+      <div class="ic"><i class="fa-solid fa-seedling"></i></div>
+      <h3>Producer / Cooperative</h3>
+      <p>Reach buyers globally. Get paid via escrow. Build your trust score from day one.</p>
+      <div class="arrow">Become a producer <i class="fa-solid fa-arrow-right"></i></div>
+    </a>
+    <a class="role-card" href="/get-started.html?role=trader" data-ec-cta="home-role-trader">
+      <div class="ic"><i class="fa-solid fa-chart-line"></i></div>
+      <h3>Exporter / Trader</h3>
+      <p>Source by spec, publish lots, automate EUDR dossiers, and close with verified contracts.</p>
+      <div class="arrow">Start trading <i class="fa-solid fa-arrow-right"></i></div>
+    </a>
+    <a class="role-card" href="/get-started.html?role=roaster" data-ec-cta="home-role-roaster">
+      <div class="ic"><i class="fa-solid fa-mug-hot"></i></div>
+      <h3>Roaster / Buyer</h3>
+      <p>Find verified specialty lots. Save searches. Get notified when matching coffees go live.</p>
+      <div class="arrow">Browse marketplace <i class="fa-solid fa-arrow-right"></i></div>
+    </a>
+  </div>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">© Equity Coffee · <a href="/terms.html" style="color:inherit">Terms</a> · <a href="/privacy.html" style="color:inherit">Privacy</a> · <a href="/api-developers.html" style="color:inherit">Developers</a> · <a href="/coffee-pulse.html" style="color:inherit">Coffee Pulse</a></div></footer>
+
+<script src="/js/ec-pwa.js" defer></script>
+<script src="/js/ec-analytics.js" defer></script>
+<script src="/js/ec-copilot.js" defer></script>
+</body>
+</html>
